@@ -2,9 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import Lenis from 'lenis'
 import { portfolioConfig } from './data/portfolioConfig'
-import { Preloader, ScrollProgressBar } from './components/ui/MotionPrimitives'
+import { ScrollProgressBar } from './components/ui/MotionPrimitives'
 import { BackgroundScene } from './components/visuals/BackgroundScene'
-import { CinematicIntro } from './components/CinematicIntro'
 import { Navbar } from './components/Navbar'
 import { HeroSection } from './components/HeroSection'
 import { AboutSection } from './components/AboutSection'
@@ -15,7 +14,6 @@ import { VisualPlaygroundSection } from './components/VisualPlaygroundSection'
 import { ContactSection } from './components/ContactSection'
 
 export function App() {
-  const [introComplete, setIntroComplete] = useState(false)
   const [theme, setTheme] = useState('light')
   const [activeSection, setActiveSection] = useState('hero')
   const lenisRef = useRef(null)
@@ -99,13 +97,8 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {!introComplete && (
-        <CinematicIntro onComplete={() => setIntroComplete(true)} />
-      )}
-
       <BackgroundScene theme={theme} />
 
-      <Preloader />
       <ScrollProgressBar onScrollTop={() => handleNavigate('hero')} />
 
       <Navbar

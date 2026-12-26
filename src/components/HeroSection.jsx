@@ -56,7 +56,7 @@ export function HeroSection({ onNavigate }) {
             <motion.div
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.65, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -219,7 +219,7 @@ export function HeroSection({ onNavigate }) {
             }}
             initial={{ opacity: 0, y: 34, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.95, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.75, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
             onMouseEnter={() => setPortraitHovered(true)}
             onMouseLeave={() => setPortraitHovered(false)}
           >

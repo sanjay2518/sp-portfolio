@@ -23,7 +23,7 @@ export function Navbar({ theme, toggleTheme, activeSection, onNavigate }) {
       <motion.header
         initial={{ y: -32, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.65, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
         style={{
           position: 'fixed',
           top: 0,
