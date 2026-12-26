@@ -211,7 +211,7 @@ export function AboutSection() {
 
           {/* Right Interactive Photo Shuffle Stack */}
           <div
-            style={{ paddingRight: '1rem' }}
+            style={{ paddingRight: '0.75rem', width: '100%' }}
             onMouseEnter={() => setImageHovered(true)}
             onMouseLeave={() => setImageHovered(false)}
           >
@@ -219,7 +219,8 @@ export function AboutSection() {
               onClick={nextSnapshot}
               style={{
                 position: 'relative',
-                aspectRatio: '16/11',
+                width: '100%',
+                aspectRatio: '16/9',
                 cursor: 'pointer',
               }}
             >
@@ -231,10 +232,10 @@ export function AboutSection() {
                   <motion.div
                     key={snap.id}
                     animate={{
-                      scale: isFront ? 1 : offset === 1 ? 0.94 : 0.88,
-                      y: isFront ? 0 : offset === 1 ? 14 : 26,
-                      x: isFront ? 0 : offset === 1 ? 10 : 18,
-                      rotate: isFront ? (imageHovered ? -1.5 : 0) : offset === 1 ? 2.5 : 5,
+                      scale: isFront ? 1 : offset === 1 ? 0.95 : 0.9,
+                      y: isFront ? 0 : offset === 1 ? 12 : 22,
+                      x: isFront ? 0 : offset === 1 ? 6 : 12,
+                      rotate: isFront ? (imageHovered ? -1.2 : 0) : offset === 1 ? 1.8 : 3.5,
                       zIndex: studioSnapshots.length - offset,
                       opacity: isFront ? 1 : offset === 1 ? 0.86 : 0.65,
                     }}

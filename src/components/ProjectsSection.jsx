@@ -197,7 +197,7 @@ export function ProjectsSection() {
                         imageSrc={project.imageSrc}
                         imageAlt={project.title}
                         badge={`${project.category} · ${project.year}`}
-                        aspectRatio="16/10"
+                        aspectRatio="16/9"
                         hovered={isHovered}
                       />
 
@@ -299,70 +299,51 @@ export function ProjectsSection() {
                   style={{
                     position: 'relative',
                     cursor: 'pointer',
-                    padding: '1.35rem 1.5rem',
-                    overflow: 'visible',
+                    padding: '1.1rem 1.25rem',
                   }}
                 >
-                  <div>
+                  <div className="list-thumb-wrap">
+                    <PlaceholderArtwork
+                      variant={project.artVariant}
+                      imageSrc={project.imageSrc}
+                      imageAlt={project.title}
+                      badge=""
+                      aspectRatio="16/9"
+                      hovered={isHovered}
+                    />
+                  </div>
+
+                  <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--accent-primary)', marginBottom: '0.25rem' }}>
                       {project.category} · {project.year}
                     </div>
-                    <h3 className="font-display hover-underline" style={{ fontSize: '1.3rem', fontWeight: 600 }}>
+                    <h3 className="font-display hover-underline" style={{ fontSize: 'clamp(1.1rem, 2vw, 1.3rem)', fontWeight: 600 }}>
                       {project.title}
                     </h3>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '0.2rem' }}>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '0.25rem', lineHeight: 1.55 }}>
                       {project.tagline}
                     </p>
                   </div>
 
-                  {/* Floating Thumbnail Preview on Row Hover */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexShrink: 0 }}>
-                    <AnimatePresence>
-                      {isHovered && (
-                        <motion.div
-                          initial={{ opacity: 0, scale: 0.85, rotate: -4, y: 8 }}
-                          animate={{ opacity: 1, scale: 1, rotate: 2, y: 0 }}
-                          exit={{ opacity: 0, scale: 0.85, y: 8 }}
-                          transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                          className="list-floating-preview"
-                          style={{
-                            width: 140,
-                            borderRadius: 'var(--radius-sm)',
-                            overflow: 'hidden',
-                            border: '2px solid var(--bg-elevated)',
-                            boxShadow: 'var(--shadow-soft)',
-                          }}
-                        >
-                          <PlaceholderArtwork
-                            variant={project.artVariant}
-                            imageSrc={project.imageSrc}
-                            imageAlt={project.title}
-                            badge=""
-                            aspectRatio="16/10"
-                            hovered={true}
-                          />
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
-                    <motion.span
-                      animate={{ rotate: isHovered ? 45 : 0 }}
-                      transition={{ duration: 0.25 }}
-                      style={{
-                        width: 42,
-                        height: 42,
-                        borderRadius: '50%',
-                        border: '1px solid var(--border-subtle)',
-                        backgroundColor: isHovered ? 'var(--accent-primary)' : 'transparent',
-                        color: isHovered ? '#ffffff' : 'var(--text-primary)',
-                        display: 'grid',
-                        placeItems: 'center',
-                        transition: 'background-color 0.25s ease, color 0.25s ease',
-                      }}
-                    >
-                      <ArrowUpRight size={17} />
-                    </motion.span>
-                  </div>
+                  <motion.span
+                    animate={{ rotate: isHovered ? 45 : 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="list-row-arrow"
+                    style={{
+                      width: 42,
+                      height: 42,
+                      borderRadius: '50%',
+                      border: '1px solid var(--border-subtle)',
+                      backgroundColor: isHovered ? 'var(--accent-primary)' : 'transparent',
+                      color: isHovered ? '#ffffff' : 'var(--text-primary)',
+                      display: 'grid',
+                      placeItems: 'center',
+                      flexShrink: 0,
+                      transition: 'background-color 0.25s ease, color 0.25s ease',
+                    }}
+                  >
+                    <ArrowUpRight size={17} />
+                  </motion.span>
                 </motion.article>
               )
             })}
@@ -448,7 +429,7 @@ export function ProjectsSection() {
                       imageSrc={selectedProject.caseStudy.galleryFrames[activeGalleryIdx]?.imageSrc || selectedProject.imageSrc}
                       imageAlt={selectedProject.title}
                       badge={selectedProject.caseStudy.galleryFrames[activeGalleryIdx]?.label || 'Project Image'}
-                      aspectRatio="16/8.8"
+                      aspectRatio="16/9"
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -522,13 +503,20 @@ export function ProjectsSection() {
         .human-projects-list {
           display: flex;
           flex-direction: column;
-          gap: 0.9rem;
+          gap: 1rem;
         }
         .human-project-list-row {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 1.5rem;
+          gap: 1.25rem;
+        }
+        .list-thumb-wrap {
+          width: clamp(160px, 22vw, 220px);
+          flex-shrink: 0;
+          border-radius: var(--radius-sm);
+          overflow: hidden;
+          border: 1px solid var(--border-subtle);
         }
         .human-modal-grid {
           display: grid;
@@ -542,10 +530,13 @@ export function ProjectsSection() {
           }
           .human-project-list-row {
             flex-direction: column;
-            align-items: flex-start;
+            align-items: stretch;
           }
-          .list-floating-preview {
-            display: none !important;
+          .list-thumb-wrap {
+            width: 100%;
+          }
+          .list-row-arrow {
+            align-self: flex-end;
           }
         }
       `}</style>

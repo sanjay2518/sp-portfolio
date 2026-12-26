@@ -2,21 +2,21 @@ import React from 'react'
 import { motion } from 'framer-motion'
 
 /**
- * Warm, organic, human-crafted editorial placeholder artworks
- * (paper mat tones, terracotta arches, sage hills, sunlit ceramics)
- * designed to hold real portrait photos and project screenshots gracefully.
+ * Responsive visual showcase frame.
+ * Renders real photos/diagrams at their exact natural proportions with
+ * zero cropping or distortion across mobile, tablet, laptop, and desktop.
  */
 export function PlaceholderArtwork({
   variant = 'portrait',
   badge = 'Image Slot',
-  aspectRatio = '16/10',
+  aspectRatio = '16/9',
   hovered = false,
   imageSrc = null,
   imageAlt = 'Sathyapriya T',
 }) {
   const paletteMap = {
     portrait: {
-      bg: 'linear-gradient(155deg, #efe6d8 0%, #e4d5c1 100%)',
+      bg: '#2c4be2',
       primary: '#b84a32',
       secondary: '#4a6b53',
       soft: '#d9c5ae',
@@ -48,6 +48,11 @@ export function PlaceholderArtwork({
   }
 
   const pal = paletteMap[variant] || paletteMap.arch
+  const containerBg = imageSrc
+    ? variant === 'portrait'
+      ? '#2c4be2'
+      : '#12161a'
+    : pal.bg
 
   return (
     <div
@@ -57,15 +62,15 @@ export function PlaceholderArtwork({
         height: aspectRatio === 'auto' ? '100%' : undefined,
         aspectRatio: aspectRatio === 'auto' ? undefined : aspectRatio,
         overflow: 'hidden',
-        background: pal.bg,
+        background: containerBg,
       }}
     >
       {/* Gentle Hover Zoom Layer */}
       <motion.div
         animate={{
-          scale: hovered ? 1.055 : 1,
+          scale: hovered ? (imageSrc ? 1.025 : 1.055) : 1,
         }}
-        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         style={{
           position: 'absolute',
           inset: 0,
@@ -78,11 +83,15 @@ export function PlaceholderArtwork({
           <img
             src={imageSrc}
             alt={imageAlt}
+            loading="lazy"
             style={{
               width: '100%',
               height: '100%',
-              objectFit: 'cover',
-              objectPosition: variant === 'portrait' ? 'center top' : 'center center',
+              maxWidth: '100%',
+              maxHeight: '100%',
+              objectFit: 'contain',
+              objectPosition: 'center center',
+              display: 'block',
             }}
           />
         ) : (
@@ -101,39 +110,44 @@ export function PlaceholderArtwork({
         aria-hidden="true"
         initial={false}
         animate={{
-          opacity: hovered ? 0.35 : 0,
+          opacity: hovered ? 0.28 : 0,
         }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.45 }}
         style={{
           position: 'absolute',
           inset: 0,
           background:
-            'linear-gradient(125deg, rgba(255,255,255,0.45) 0%, transparent 55%)',
+            'linear-gradient(125deg, rgba(255,255,255,0.35) 0%, transparent 55%)',
           pointerEvents: 'none',
         }}
       />
 
-      {/* Clean Paper Label */}
+      {/* Clean Responsive Paper Label */}
       {badge && (
         <div
           style={{
             position: 'absolute',
-            left: '1rem',
-            bottom: '1rem',
+            left: 'clamp(0.55rem, 2vw, 1rem)',
+            bottom: 'clamp(0.55rem, 2vw, 1rem)',
+            maxWidth: 'calc(100% - 1.5rem)',
             pointerEvents: 'none',
           }}
         >
           <span
             style={{
               display: 'inline-block',
-              padding: '0.36rem 0.85rem',
+              padding: 'clamp(0.24rem, 0.8vw, 0.36rem) clamp(0.55rem, 1.5vw, 0.85rem)',
               borderRadius: '999px',
-              background: 'rgba(250, 246, 240, 0.9)',
-              border: '1px solid rgba(31, 28, 24, 0.12)',
+              background: 'rgba(250, 246, 240, 0.92)',
+              border: '1px solid rgba(31, 28, 24, 0.14)',
               color: '#1f1c18',
-              fontSize: '0.74rem',
+              fontSize: 'clamp(0.64rem, 1.6vw, 0.74rem)',
               fontWeight: 600,
-              boxShadow: '0 4px 12px rgba(31, 28, 24, 0.08)',
+              boxShadow: '0 4px 12px rgba(31, 28, 24, 0.12)',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              maxWidth: '100%',
             }}
           >
             {badge}
@@ -147,9 +161,7 @@ export function PlaceholderArtwork({
 function PortraitEditorial({ pal }) {
   return (
     <svg viewBox="0 0 400 460" style={{ width: '80%', height: '80%' }} fill="none">
-      {/* Warm Sun Circle */}
       <circle cx="285" cy="115" r="46" fill={pal.primary} fillOpacity="0.22" />
-      {/* Arch Frame */}
       <path
         d="M80 410 V190 C80 112 134 62 200 62 C266 62 320 112 320 190 V410 Z"
         fill={pal.soft}
@@ -157,7 +169,6 @@ function PortraitEditorial({ pal }) {
         stroke="rgba(31,28,24,0.14)"
         strokeWidth="1.5"
       />
-      {/* Warm Organic Silhouette */}
       <circle cx="200" cy="182" r="44" fill={pal.primary} fillOpacity="0.85" />
       <path
         d="M118 378 C118 298 152 256 200 256 C248 256 282 298 282 378 Z"

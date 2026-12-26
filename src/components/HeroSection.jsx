@@ -227,8 +227,8 @@ export function HeroSection({ onNavigate }) {
             <motion.div
               aria-hidden="true"
               animate={{
-                rotate: portraitHovered ? -6.5 : -2,
-                x: portraitHovered ? -18 : -4,
+                rotate: portraitHovered ? -5.5 : -1.5,
+                x: portraitHovered ? (isDesktop ? -14 : -6) : -3,
                 y: portraitHovered ? 6 : 2,
               }}
               transition={{ type: 'spring', stiffness: 240, damping: 20 }}
@@ -246,8 +246,8 @@ export function HeroSection({ onNavigate }) {
             <motion.div
               aria-hidden="true"
               animate={{
-                rotate: portraitHovered ? 6.5 : 2,
-                x: portraitHovered ? 18 : 4,
+                rotate: portraitHovered ? 5.5 : 1.5,
+                x: portraitHovered ? (isDesktop ? 14 : 6) : 3,
                 y: portraitHovered ? 10 : 4,
               }}
               transition={{ type: 'spring', stiffness: 240, damping: 20 }}
@@ -267,7 +267,10 @@ export function HeroSection({ onNavigate }) {
               style={{
                 position: 'relative',
                 zIndex: 1,
-                padding: '0.9rem 0.9rem 1.25rem',
+                width: '100%',
+                maxWidth: '430px',
+                marginInline: 'auto',
+                padding: '0.85rem 0.85rem 1.2rem',
                 borderRadius: 'var(--radius-lg)',
                 backgroundColor: 'var(--bg-elevated)',
               }}
@@ -281,7 +284,7 @@ export function HeroSection({ onNavigate }) {
                   imageSrc={portraitPhoto}
                   imageAlt="Sathyapriya T — VLSI Engineer"
                   badge={portfolioConfig.hero.portraitBadge}
-                  aspectRatio="4/4.35"
+                  aspectRatio="904/1012"
                   hovered={portraitHovered}
                 />
               </EditorialPrintFrame>

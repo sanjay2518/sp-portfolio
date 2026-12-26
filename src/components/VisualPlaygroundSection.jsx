@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Columns, Expand, Layers, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Expand, LayoutGrid, Layers, X } from 'lucide-react'
 import { portfolioConfig } from '../data/portfolioConfig'
-import { MaskedTextReveal } from './ui/MotionPrimitives'
+import { EditorialPrintFrame, MaskedTextReveal } from './ui/MotionPrimitives'
 import { PlaceholderArtwork } from './visuals/PlaceholderArtwork'
 
 export function VisualPlaygroundSection() {
-  const [galleryMode, setGalleryMode] = useState('strip') // 'strip' | 'stack'
-  const [activeFlex, setActiveFlex] = useState(0)
+  const [galleryMode, setGalleryMode] = useState('grid') // 'grid' | 'stack'
+  const [hoveredIdx, setHoveredIdx] = useState(null)
   const [stackIdx, setStackIdx] = useState(0)
   const [lightboxIdx, setLightboxIdx] = useState(null)
 
@@ -32,7 +32,7 @@ export function VisualPlaygroundSection() {
           <div className="gallery-header-controls">
             <p className="section-subtitle">{portfolioConfig.playground.subtitle}</p>
 
-            {/* Interactive Strip / Card Stack Switcher */}
+            {/* Interactive Grid / Photo Stack Switcher */}
             <div
               style={{
                 display: 'inline-flex',
@@ -44,7 +44,7 @@ export function VisualPlaygroundSection() {
               }}
             >
               {[
-                { id: 'strip', label: 'Lookbook Strip', Icon: Columns },
+                { id: 'grid', label: 'Showcase Grid', Icon: LayoutGrid },
                 { id: 'stack', label: 'Photo Stack', Icon: Layers },
               ].map(({ id, label, Icon }) => {
                 const active = galleryMode === id
@@ -88,113 +88,80 @@ export function VisualPlaygroundSection() {
         </div>
 
         <AnimatePresence mode="wait">
-          {galleryMode === 'strip' ? (
+          {galleryMode === 'grid' ? (
             <motion.div
-              key="strip-mode"
+              key="grid-mode"
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -14 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="lookbook-strip"
+              className="highlights-responsive-grid"
             >
               {frames.map((frame, idx) => {
-                const expanded = activeFlex === idx
+                const isHovered = hoveredIdx === idx
                 return (
                   <motion.div
                     key={frame.id}
-                    layout
-                    onMouseEnter={() => setActiveFlex(idx)}
-                    onClick={() => setLightboxIdx(idx)}
-                    animate={{ flex: expanded ? 3.2 : 1 }}
-                    transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                    className="lookbook-panel editorial-card"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.55, delay: idx * 0.06 }}
+                    onMouseEnter={() => setHoveredIdx(idx)}
+                    onMouseLeave={() => setHoveredIdx(null)}
+                    className="editorial-card"
                     style={{
-                      position: 'relative',
-                      borderRadius: 'var(--radius-lg)',
-                      overflow: 'hidden',
+                      padding: '0.85rem 0.85rem 1.15rem',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.9rem',
                       cursor: 'pointer',
                     }}
+                    onClick={() => setLightboxIdx(idx)}
                   >
-                    <PlaceholderArtwork
-                      variant={frame.variant}
-                      imageSrc={frame.imageSrc}
-                      imageAlt={frame.title}
-                      badge=""
-                      aspectRatio="auto"
-                      hovered={expanded}
-                    />
-
-                    <div
-                      style={{
-                        position: 'absolute',
-                        inset: 0,
-                        background:
-                          'linear-gradient(180deg, rgba(31,28,24,0.04) 40%, rgba(31,28,24,0.75) 100%)',
-                        padding: '1.25rem',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                        pointerEvents: 'none',
-                      }}
+                    <EditorialPrintFrame
+                      delay={idx * 0.04}
+                      style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'none' }}
                     >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span
+                      <div style={{ position: 'relative' }}>
+                        <PlaceholderArtwork
+                          variant={frame.variant}
+                          imageSrc={frame.imageSrc}
+                          imageAlt={frame.title}
+                          badge={frame.tag}
+                          aspectRatio="16/9"
+                          hovered={isHovered}
+                        />
+                        <motion.span
+                          animate={{ opacity: isHovered ? 1 : 0.8, scale: isHovered ? 1.05 : 1 }}
                           style={{
-                            padding: '0.28rem 0.68rem',
-                            borderRadius: '999px',
+                            position: 'absolute',
+                            top: '0.75rem',
+                            right: '0.75rem',
+                            width: 32,
+                            height: 32,
+                            borderRadius: '50%',
                             backgroundColor: 'rgba(250, 246, 240, 0.9)',
                             color: '#1f1c18',
-                            fontSize: '0.72rem',
-                            fontWeight: 600,
+                            display: 'grid',
+                            placeItems: 'center',
+                            boxShadow: '0 4px 12px rgba(0,0,0,0.18)',
                           }}
                         >
-                          {frame.tag}
-                        </span>
-
-                        {expanded && (
-                          <motion.span
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            style={{
-                              width: 34,
-                              height: 34,
-                              borderRadius: '50%',
-                              backgroundColor: 'rgba(250, 246, 240, 0.9)',
-                              color: '#1f1c18',
-                              display: 'grid',
-                              placeItems: 'center',
-                            }}
-                          >
-                            <Expand size={14} />
-                          </motion.span>
-                        )}
+                          <Expand size={14} />
+                        </motion.span>
                       </div>
+                    </EditorialPrintFrame>
 
-                      <div>
-                        <h3
-                          className="font-display"
-                          style={{
-                            color: '#faf6f0',
-                            fontSize: expanded ? '1.35rem' : '1rem',
-                            fontWeight: 600,
-                            whiteSpace: expanded ? 'normal' : 'nowrap',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                          }}
-                        >
-                          {frame.title}
-                        </h3>
-                        {expanded && (
-                          <motion.p
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.3 }}
-                            style={{ color: '#e5ddd0', fontSize: '0.86rem', marginTop: '0.25rem' }}
-                          >
-                            {frame.caption}
-                          </motion.p>
-                        )}
-                      </div>
+                    <div style={{ paddingInline: '0.35rem' }}>
+                      <h3
+                        className="font-display hover-underline"
+                        style={{ fontSize: '1.15rem', fontWeight: 600, marginBottom: '0.25rem' }}
+                      >
+                        {frame.title}
+                      </h3>
+                      <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: 1.55 }}>
+                        {frame.caption}
+                      </p>
                     </div>
                   </motion.div>
                 )
@@ -211,7 +178,7 @@ export function VisualPlaygroundSection() {
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: '1.5rem',
+                gap: '2.25rem',
                 paddingBlock: '1rem',
               }}
             >
@@ -220,8 +187,8 @@ export function VisualPlaygroundSection() {
                 className="gallery-stack-box"
                 style={{
                   position: 'relative',
-                  width: 'min(620px, calc(100% - 1.5rem))',
-                  height: 'clamp(250px, 60vw, 380px)',
+                  width: 'min(680px, calc(100% - 1.5rem))',
+                  aspectRatio: '16 / 9',
                   cursor: 'pointer',
                 }}
               >
@@ -233,12 +200,12 @@ export function VisualPlaygroundSection() {
                     <motion.div
                       key={frame.id}
                       animate={{
-                        scale: isFront ? 1 : offset === 1 ? 0.94 : offset === 2 ? 0.88 : 0.82,
-                        y: offset * 14,
-                        x: offset % 2 === 0 ? offset * -10 : offset * 12,
-                        rotate: isFront ? 0 : offset % 2 === 0 ? -3.5 : 3.5,
+                        scale: isFront ? 1 : offset === 1 ? 0.95 : offset === 2 ? 0.9 : 0.85,
+                        y: offset * 10,
+                        x: offset % 2 === 0 ? offset * -5 : offset * 6,
+                        rotate: isFront ? 0 : offset % 2 === 0 ? -2.2 : 2.2,
                         zIndex: frames.length - offset,
-                        opacity: isFront ? 1 : 0.85 - offset * 0.12,
+                        opacity: isFront ? 1 : 0.86 - offset * 0.12,
                       }}
                       transition={{ type: 'spring', stiffness: 260, damping: 22 }}
                       className="editorial-card"
@@ -262,7 +229,15 @@ export function VisualPlaygroundSection() {
                 })}
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  gap: '0.85rem',
+                }}
+              >
                 <button
                   type="button"
                   onClick={() => setStackIdx((prev) => (prev - 1 + frames.length) % frames.length)}
@@ -292,7 +267,7 @@ export function VisualPlaygroundSection() {
         </AnimatePresence>
       </div>
 
-      {/* Lightbox */}
+      {/* Responsive 16:9 Lightbox */}
       <AnimatePresence>
         {lightboxIdx !== null && (
           <motion.div
@@ -309,7 +284,7 @@ export function VisualPlaygroundSection() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: '1.5rem',
+              padding: 'clamp(0.75rem, 2.5vw, 1.5rem)',
             }}
           >
             <motion.div
@@ -319,15 +294,17 @@ export function VisualPlaygroundSection() {
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
               style={{
-                width: 'min(880px, 100%)',
+                width: 'min(920px, 100%)',
+                maxHeight: '92vh',
+                overflowY: 'auto',
                 borderRadius: 'var(--radius-lg)',
                 backgroundColor: 'var(--bg-primary)',
                 border: '1px solid var(--border-subtle)',
-                padding: '1.25rem',
+                padding: 'clamp(0.9rem, 2.5vw, 1.25rem)',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <span className="font-display" style={{ fontWeight: 600, fontSize: '1.1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '0.9rem' }}>
+                <span className="font-display" style={{ fontWeight: 600, fontSize: 'clamp(0.98rem, 2vw, 1.15rem)' }}>
                   {frames[lightboxIdx].title}
                 </span>
                 <button
@@ -341,6 +318,7 @@ export function VisualPlaygroundSection() {
                     border: '1px solid var(--border-subtle)',
                     display: 'grid',
                     placeItems: 'center',
+                    flexShrink: 0,
                   }}
                 >
                   <X size={16} />
@@ -390,22 +368,17 @@ export function VisualPlaygroundSection() {
           align-items: flex-end;
           gap: 0.9rem;
         }
-        .lookbook-strip {
-          display: flex;
-          gap: 1rem;
-          height: 390px;
+        .highlights-responsive-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: clamp(1rem, 2.5vw, 1.5rem);
         }
         @media (max-width: 820px) {
           .gallery-header-controls {
             align-items: flex-start;
           }
-          .lookbook-strip {
-            flex-direction: column;
-            height: auto;
-          }
-          .lookbook-panel {
-            min-height: 210px;
-            flex: none !important;
+          .highlights-responsive-grid {
+            grid-template-columns: 1fr;
           }
         }
       `}</style>
